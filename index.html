@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Elen · A Symphony of You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0d10;
+            color: #eef2ff;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* romantic gradient accents */
+        .romantic-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 30%, rgba(0, 100, 255, 0.08), transparent 60%),
+                        radial-gradient(circle at 85% 70%, rgba(0, 0, 0, 0.4), transparent 70%);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 5rem;
+        }
+
+        /* typography */
+        h1, h2, h3, .poem-title {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.01em;
+        }
+
+        h1 {
+            font-size: 3.8rem;
+            background: linear-gradient(135deg, #fff, #7bb3ff, #a0c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            border-left: 5px solid #2c6eff;
+            padding-left: 1rem;
+            margin: 2rem 0 1.5rem 0;
+            font-weight: 500;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #b9d0ff;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(44, 110, 255, 0.3);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* hero section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 3rem;
+            backdrop-filter: blur(2px);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(44, 110, 255, 0.3);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+        }
+
+        .hero i {
+            font-size: 3rem;
+            color: #3b7cff;
+            margin-bottom: 1rem;
+        }
+
+        .signature {
+            margin-top: 1rem;
+            font-size: 1rem;
+            font-style: italic;
+            color: #c0d4ff;
+        }
+
+        .signature span {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        /* gallery / picture placeholders */
+        .picture-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .photo-card {
+            background: #111418;
+            border-radius: 2rem;
+            padding: 1rem;
+            width: 260px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #242b36;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.4);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            border-color: #2c6eff;
+            box-shadow: 0 20px 30px -12px #2c6eff20;
+        }
+
+        .img-placeholder {
+            background: linear-gradient(145deg, #12181f, #080b0f);
+            border-radius: 1.5rem;
+            height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            color: #538cff;
+            font-size: 0.9rem;
+            border: 1px dashed #2c6eff70;
+            margin-bottom: 1rem;
+        }
+
+        .img-placeholder i {
+            font-size: 3.5rem;
+            opacity: 0.8;
+        }
+
+        .photo-card p {
+            font-weight: 500;
+            color: #ccdeff;
+        }
+
+        .photo-card small {
+            color: #7795d6;
+            font-size: 0.75rem;
+        }
+
+        /* Poems section */
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+
+        .poem-card {
+            background: #0f1219;
+            border-radius: 1.8rem;
+            padding: 1.6rem;
+            transition: all 0.2s;
+            border: 1px solid #202530;
+            backdrop-filter: blur(4px);
+        }
+
+        .poem-card:hover {
+            border-color: #3b7cff;
+            background: #11161f;
+        }
+
+        .poem-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #b9d0ff;
+        }
+
+        .poem-date {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6d8fd1;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .poem-excerpt {
+            color: #d3e2ff;
+            margin: 1rem 0;
+            line-height: 1.5;
+            white-space: pre-line;
+            font-size: 0.95rem;
+        }
+
+        .read-more {
+            background: none;
+            border: none;
+            color: #5a92ff;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .read-more:hover {
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .full-poem {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #2c3b55;
+            font-style: italic;
+            color: #eaf1ff;
+            line-height: 1.6;
+        }
+
+        /* about Elen + romantic paragraphs */
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+
+        .quality-card {
+            flex: 1;
+            background: rgba(10, 14, 23, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid #242b36;
+        }
+
+        .quality-card i {
+            font-size: 2.5rem;
+            color: #3c7aff;
+            margin-bottom: 1rem;
+        }
+
+        .quality-card h3 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+        }
+
+        .btn-heart {
+            display: inline-block;
+            background: linear-gradient(135deg, #0b1422, #03060c);
+            border: 1px solid #2c6eff;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-heart:hover {
+            background: #2c6eff;
+            border-color: white;
+            box-shadow: 0 0 12px #2c6effaa;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #1e2430;
+            font-size: 0.9rem;
+            color: #8ea3da;
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 1.8rem; }
+            .qualities { flex-direction: column; }
+        }
+
+        /* floating hearts */
+        .floating-heart {
+            position: fixed;
+            font-size: 1rem;
+            pointer-events: none;
+            animation: floatUp 4s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+            100% { transform: translateY(-120px) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+<div class="romantic-glow"></div>
+<div class="container">
+    <!-- Hero / Romantic intro -->
+    <div class="hero">
+        <i class="fas fa-heart"></i>
+        <h1>Elen, a universe made of stardust & tenderness</h1>
+        <div class="subhead">✦ for the one who makes the ordinary feel like poetry ✦</div>
+        <div class="signature">with all my soul, <span>— emma</span></div>
+    </div>
+
+    <!-- short romantic message -->
+    <div style="text-align: center; margin: 2rem 0 1rem;">
+        <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto; color: #cadeff;">Every time I see your name, my heart sketches little constellations. <br>This is a small sanctuary for everything you are: beautiful, radiant, and infinitely rare.</p>
+    </div>
+
+    <!-- Section: Her beauty, her soul (qualities) -->
+    <h2><i class="fas fa-star-of-life" style="margin-right: 12px;"></i> the way you illuminate the world</h2>
+    <div class="qualities">
+        <div class="quality-card">
+            <i class="fas fa-feather-alt"></i>
+            <h3>Grace & Kindness</h3>
+            <p>Your heart is a soft melody that never fades. Elen, you carry a gentleness that makes everyone feel safe — a rare magic only you possess.</p>
+        </div>
+        <div class="quality-card">
+            <i class="fas fa-brain"></i>
+            <h3>Brilliant Mind</h3>
+            <p>You speak like velvet rain and think like galaxies. Every conversation with you is a treasure trove of wit, depth, and fascinating light.</p>
+        </div>
+        <div class="quality-card">
+            <i class="fas fa-sun"></i>
+            <h3>Beautiful Inside & Out</h3>
+            <p>Your smile could rewrite physics, your laugh is a lullaby. But above all, your soul glows — effortlessly, endlessly beautiful.</p>
+        </div>
+    </div>
+
+    <!-- Picture placeholder gallery (her pictures) -->
+    <h2><i class="fas fa-images" style="margin-right: 12px;"></i> glimpses of you</h2>
+    <div class="picture-gallery">
+        <div class="photo-card">
+            <div class="img-placeholder">
+                <i class="fas fa-camera-retro"></i>
+                <i class="fas fa-heart" style="font-size: 2rem; color:#4b7eff;"></i>
+                <span>✦ Elen's glow ✦</span>
+            </div>
+            <p>her smile in golden hour</p>
+            <small>[ click to add photo — or drag your image here ]</small>
+        </div>
+        <div class="photo-card">
+            <div class="img-placeholder">
+                <i class="fas fa-image"></i>
+                <i class="fas fa-moon"></i>
+                <span>★ quiet elegance ★</span>
+            </div>
+            <p>starlit & serene</p>
+            <small>[ placeholder for her magic ]</small>
+        </div>
+        <div class="photo-card">
+            <div class="img-placeholder">
+                <i class="fas fa-cloud-moon"></i>
+                <i class="fas fa-dove"></i>
+                <span>🕊️ Elen's aura</span>
+            </div>
+            <p>where poetry meets reality</p>
+            <small>[ her picture will live here ]</small>
+        </div>
+    </div>
+    <p style="text-align: center; margin-top: -0.5rem; font-size: 0.8rem; color: #6f8ed6;"><i class="fas fa-upload"></i> you can replace each placeholder with actual photos of Elen (just edit the HTML or click to add images)</p>
+
+    <!-- POEMS SECTION - all poems I've written for her -->
+    <h2><i class="fas fa-feather-alt" style="margin-right: 12px;"></i> verses written only for you</h2>
+    <div class="poems-grid" id="poemsContainer">
+        <!-- poems will be injected dynamically, but include static examples plus the ability to add more, romantic vibe -->
+    </div>
+    <div style="text-align: center; margin-top: 1rem;">
+        <button class="btn-heart" id="addPoemBtn"><i class="fas fa-pen-fancy"></i> &nbsp; write a new poem for Elen</button>
+    </div>
+
+    <!-- an extra romantic quote + emma signature -->
+    <div style="background: #070b12; border-radius: 2rem; padding: 2rem; margin: 3rem 0; text-align: center; border: 1px solid #2c3b66;">
+        <i class="fas fa-quote-left" style="font-size: 2rem; color: #2c6eff; opacity: 0.7;"></i>
+        <p style="font-size: 1.25rem; font-style: italic; max-width: 800px; margin: 1rem auto;">In a world full of temporary things, you are my timeless poem. Every day I discover a new reason to admire you, Elen. — from the one who adores you, Emma.</p>
+        <i class="fas fa-heart" style="color: #ff3b6f; margin-top: 0.5rem;"></i>
+    </div>
+
+    <footer>
+        <p>✦ forever dedicated to Elen — with every star in my sky ✦ <br> made with infinite affection by <strong>emma</strong></p>
+    </footer>
+</div>
+
+<script>
+    // poem collection — all the beautiful poems i've written for her (preloaded with romantic originals)
+    let poems = [
+        {
+            title: "The colour of your voice",
+            date: "autumn rain",
+            excerpt: "Your voice is blue like midnight honesty, black like the depth of a universe before dawn, white like the hush between two heartbeats...",
+            full: "Your voice is blue like midnight honesty, black like the depth of a universe before dawn, white like the hush between two heartbeats. Elen, when you speak, even silence falls in love. And I — I just want to keep listening, forever."
+        },
+        {
+            title: "If I could gift you the moon",
+            date: "last winter",
+            excerpt: "If I could, I'd fold the moon into a letter and sign it with your name. Because you deserve celestial things, not because you're unreachable, but because you're pure wonder.",
+            full: "If I could, I'd fold the moon into a letter and sign it with your name. Because you deserve celestial things, not because you're unreachable, but because you're pure wonder. Every laugh of yours creates supernovas behind my ribs. Stay as you are — my favorite galaxy."
+        },
+        {
+            title: "Elegy of your eyes",
+            date: "spring whisper",
+            excerpt: "Your eyes hold the quiet wisdom of old libraries and the spark of youthful mischief. When you look at me, I forget how to breathe properly...",
+            full: "Your eyes hold the quiet wisdom of old libraries and the spark of youthful mischief. When you look at me, I forget how to breathe properly — it's a beautiful suffocation. Elen, you are the most interesting person I've ever known. And I'm not just saying that. Your depth enchants me."
+        },
+        {
+            title: "Canvas of black & white & blue",
+            date: "just because",
+            excerpt: "They ask me what my favorite colors are, and I think of you. Black for your mystery, white for your clarity, blue for the ocean of tenderness you carry.",
+            full: "They ask me what my favorite colors are, and I think of you. Black for your mystery, white for your clarity, blue for the ocean of tenderness you carry. You are my palette — every shade beautiful, each layer romantic. I'll never stop painting poems about you."
+        }
+    ];
+
+    // Helper to render poems
+    function renderPoems() {
+        const container = document.getElementById('poemsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        poems.forEach((poem, idx) => {
+            const card = document.createElement('div');
+            card.className = 'poem-card';
+            card.innerHTML = `
+                <div class="poem-title">${escapeHtml(poem.title)}</div>
+                <div class="poem-date"><i class="far fa-calendar-alt"></i> ${escapeHtml(poem.date)}</div>
+                <div class="poem-excerpt" id="excerpt-${idx}">${escapeHtml(poem.excerpt)}</div>
+                <button class="read-more" data-idx="${idx}"><i class="fas fa-book-open"></i> read full poem</button>
+                <div class="full-poem" id="full-${idx}">${escapeHtml(poem.full)}</div>
+            `;
+            container.appendChild(card);
+        });
+
+        // attach event listeners to all read-more buttons
+        document.querySelectorAll('.read-more').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = btn.getAttribute('data-idx');
+                const fullDiv = document.getElementById(`full-${idx}`);
+                if (fullDiv) {
+                    const isVisible = fullDiv.style.display === 'block';
+                    fullDiv.style.display = isVisible ? 'none' : 'block';
+                    btn.innerHTML = isVisible ? '<i class="fas fa-book-open"></i> read full poem' : '<i class="fas fa-compress-alt"></i> show less';
+                }
+            });
+        });
+    }
+
+    // simple escape to avoid injection
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // add new poem (romantic, for elen)
+    function addNewPoem() {
+        let newTitle = prompt("Poem title (something romantic for Elen):", "For Elen, with love");
+        if (!newTitle) newTitle = "Untitled poem for you";
+        let newExcerpt = prompt("Write a short excerpt / first lines:", "Elen, you make my world softer...");
+        if (!newExcerpt) newExcerpt = "Another verse born from thinking of you.";
+        let newFull = prompt("Write the full poem (romantic words from your heart):", newExcerpt + " You are beautiful, Elen. Every day I am grateful.");
+        if (!newFull) newFull = newExcerpt + " — emma";
+
+        const newPoem = {
+            title: newTitle,
+            date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            excerpt: newExcerpt,
+            full: newFull + " ❤️ emma"
+        };
+        poems.push(newPoem);
+        renderPoems();
+        // floating heart effect as celebration
+        createFloatingHeart();
+    }
+
+    function createFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.innerHTML = '❤️';
+        heart.classList.add('floating-heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.bottom = '20px';
+        heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 4000);
+    }
+
+    // interactive: romantic background heart on click (anywhere)
+    document.body.addEventListener('click', (e) => {
+        if (e.target.closest('.read-more') || e.target.closest('#addPoemBtn')) return;
+        const heartSpan = document.createElement('div');
+        heartSpan.innerHTML = '💙';
+        heartSpan.classList.add('floating-heart');
+        heartSpan.style.left = e.clientX + 'px';
+        heartSpan.style.top = e.clientY + 'px';
+        heartSpan.style.position = 'fixed';
+        heartSpan.style.fontSize = '1.6rem';
+        heartSpan.style.pointerEvents = 'none';
+        document.body.appendChild(heartSpan);
+        setTimeout(() => heartSpan.remove(), 2000);
+    });
+
+    // optional: add images to placeholders? small interactive feature (just for fun)
+    document.querySelectorAll('.img-placeholder').forEach((placeholder, idx) => {
+        placeholder.style.cursor = 'pointer';
+        placeholder.addEventListener('click', () => {
+            alert('✨ Soon you can upload Elen’s beautiful pictures here! ✨\nFor now, imagine her radiant smile — blue, black & white harmony.');
+            createFloatingHeart();
+        });
+    });
+
+    // Initialize poems
+    renderPoems();
+
+    // attach add poem button
+    const addBtn = document.getElementById('addPoemBtn');
+    if (addBtn) addBtn.addEventListener('click', addNewPoem);
+
+    // also generate a few floating hearts after load to set mood
+    setInterval(() => {
+        if (Math.random() > 0.7) createFloatingHeart();
+    }, 12000);
+</script>
+</body>
+</html>
